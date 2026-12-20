@@ -38,3 +38,5 @@ jobs:
         with:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PRIMER_SPEC_PREVIEW_SECRET: ${{ secrets.PRIMER_SPEC_PREVIEW_SECRET }}
+          # TEMPORARY (testing only): expire every other preview immediately.
+          cleanup_max_age_days: "0"
