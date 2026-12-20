@@ -1,5 +1,5 @@
 # Builds the site on pull requests and uploads it to Primer Spec Preview.
-# Uses main of the action (switch to @v2 once released). Originally used to
+# Uses the v2 release of the action. Originally used to
 # test the Deployments integration.
 name: Generate spec preview
 
@@ -34,7 +34,7 @@ jobs:
         uses: seshrs/build-primer-spec-action@main
 
       - name: 🚀 Upload to Primer Spec Preview
-        uses: seshrs/upload-to-primer-spec-preview@main
+        uses: seshrs/upload-to-primer-spec-preview@v2
         with:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PRIMER_SPEC_PREVIEW_SECRET: ${{ secrets.PRIMER_SPEC_PREVIEW_SECRET }}
