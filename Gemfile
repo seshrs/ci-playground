@@ -13,6 +13,13 @@ gem 'jekyll-relative-links'
 gem 'jekyll-default-layout'
 gem 'kramdown-parser-gfm'
 
+gem 'logger', '!= 1.6.0'
+gem 'liquid', '>= 4.0.4'
+# Removed from default gems in Ruby 3.4
+gem 'csv'
+gem 'base64'
+gem 'bigdecimal'
+
 # GitHub Pages doesn't support jekyll 4.0 yet
 gem 'jekyll', '<4.0'
 
