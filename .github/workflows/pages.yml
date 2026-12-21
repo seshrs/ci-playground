@@ -34,7 +34,7 @@ jobs:
       # Check out latest code using a pre-existing GH action
       # Docs: https://github.com/actions/checkout
       - name: 📁 Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
 
       - name: 🗜 Create starter-files tarball
         run: |
@@ -45,13 +45,13 @@ jobs:
       # website in an `_site/` directory.
       # Docs: https://github.com/seshrs/build-primer-spec-action
       - name: 🛠 Build Primer Spec website
-        uses: seshrs/build-primer-spec-action@main
+        uses: seshrs/build-primer-spec-action@v2
 
       # Upload the _site directory created in the above step for use by
       # GitHub Pages.
       # Docs: https://github.com/actions/upload-pages-artifact
       - name: 🏺 Upload artifact
-        uses: actions/upload-pages-artifact@v1
+        uses: actions/upload-pages-artifact@v3
 
   # (2) Deploy job
   deploy:
@@ -63,4 +63,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v1
+        uses: actions/deploy-pages@v4
