@@ -1,0 +1,40 @@
+# Builds the site on pull requests and uploads it to Primer Spec Preview.
+# Uses the fix-npm-audit branch of the action to
+# test the undici override (seshrs/upload-to-primer-spec-preview#315).
+name: Generate spec preview
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+    paths:
+      - "docs/**"
+      - ".github/workflows/spec_preview.yml"
+
+jobs:
+  build-and-upload-site:
+    name: Build and upload spec preview
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+      deployments: write
+    steps:
+      - name: 📁 Checkout code
+        if: github.event.action != 'closed'
+        uses: actions/checkout@v4
+
+      - name: 🗜 Create starter-files tarball
+        if: github.event.action != 'closed'
+        run: |
+          cd docs
+          tar -czvf starter-files.tar.gz *
+
+      - name: 🛠 Build Primer Spec website
+        if: github.event.action != 'closed'
+        uses: seshrs/build-primer-spec-action@ruby-3-3
+
+      - name: 🚀 Upload to Primer Spec Preview
+        uses: seshrs/upload-to-primer-spec-preview@v2
+        with:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PRIMER_SPEC_PREVIEW_SECRET: ${{ secrets.PRIMER_SPEC_PREVIEW_SECRET }}
