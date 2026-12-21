@@ -31,7 +31,9 @@ jobs:
 
       - name: 🛠 Build Primer Spec website
         if: github.event.action != 'closed'
-        uses: seshrs/build-primer-spec-action@ruby-3-3
+        uses: seshrs/build-primer-spec-action@main
+        with:
+          ruby_version: "3.3"
 
       - name: 🚀 Upload to Primer Spec Preview
         uses: seshrs/upload-to-primer-spec-preview@v2

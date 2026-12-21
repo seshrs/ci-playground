@@ -13,6 +13,9 @@ gem 'jekyll-relative-links'
 gem 'jekyll-default-layout'
 gem 'kramdown-parser-gfm'
 
+# logger 1.6.0 (bundled with Ruby 3.3) breaks Jekyll 3.x; fixed in 1.6.1.
+gem 'logger', '!= 1.6.0'
+
 # GitHub Pages doesn't support jekyll 4.0 yet
 gem 'jekyll', '<4.0'
 
