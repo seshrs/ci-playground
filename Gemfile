@@ -15,6 +15,8 @@ gem 'kramdown-parser-gfm'
 
 # logger 1.6.0 (bundled with Ruby 3.3) breaks Jekyll 3.x; fixed in 1.6.1.
 gem 'logger', '!= 1.6.0'
+# liquid 4.0.3 uses String#tainted?, removed in Ruby 3.2.
+gem 'liquid', '>= 4.0.4'
 
 # GitHub Pages doesn't support jekyll 4.0 yet
 gem 'jekyll', '<4.0'
